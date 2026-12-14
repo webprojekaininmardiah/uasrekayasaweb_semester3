@@ -35,7 +35,7 @@
             vertical-align: middle;
         }
         th {
-            background-color: #0d6efd;
+            background-color: #059669;
             color: #ffffff;
             text-align: center;
         }
@@ -52,7 +52,7 @@
 <body>
     <div class="header">
         <h2>LAPORAN DATA WORKSHOP IT</h2>
-        <p>Dicetak pada: {{ date('d-m-Y H:i') }} </p>
+        <p>Dicetak pada: {{ date('d-m-Y H:i') }}</p>
     </div>
 
     <table>
@@ -72,7 +72,7 @@
                 <tr>
                     <td class="text-center">{{ $index + 1 }}</td>
                     <td class="text-center">
-                        <img src="{{ public_path('storage/' . $item->gambar) }}" alt="Poster">
+                        <img src="{{ public_path($item->gambar) }}" alt="Poster">
                     </td>
                     <td>{{ $item->tema }}</td>
                     <td>{{ $item->pembicara }}</td>

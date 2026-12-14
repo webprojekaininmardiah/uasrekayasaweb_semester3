@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Workshop;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class WorkshopController extends Controller
 {
@@ -24,13 +23,13 @@ class WorkshopController extends Controller
         return view('admin.dashboard', compact('workshops', 'totalWorkshop'));
     }
 
-    //  Halaman Form Tambah Data
+    // Halaman Form Tambah Data
     public function create()
     {
         return view('admin.create');
     }
 
-    //  Proses Simpan Data Baru + Validasi + Upload Gambar
+    // Proses Simpan Data Baru + Validasi + Upload Gambar
     public function store(Request $request)
     {
         $request->validate([
@@ -52,7 +51,10 @@ class WorkshopController extends Controller
             'penyelenggara.required' => 'Nama penyelenggara wajib diisi!',
         ]);
 
-        $gambarPath = $request->file('gambar')->store('workshops', 'public');
+        $file = $request->file('gambar');
+        $namaFile = time() . '_' . $file->getClientOriginalName();
+        $file->move(public_path('uploads/workshops'), $namaFile);
+        $gambarPath = 'uploads/workshops/' . $namaFile;
 
         Workshop::create([
             'gambar'        => $gambarPath,
@@ -66,14 +68,14 @@ class WorkshopController extends Controller
         return redirect()->route('admin.dashboard')->with('success', 'Data workshop berhasil ditambahkan!');
     }
 
-    //  Halaman Form Edit Data
+    // Halaman Form Edit Data
     public function edit($id)
     {
         $workshop = Workshop::findOrFail($id);
         return view('admin.edit', compact('workshop'));
     }
 
-    //  Proses Update Data ,validasi,ganti gambar
+    // Proses Update Data, validasi, ganti gambar
     public function update(Request $request, $id)
     {
         $workshop = Workshop::findOrFail($id);
@@ -105,10 +107,13 @@ class WorkshopController extends Controller
         ];
 
         if ($request->hasFile('gambar')) {
-            if ($workshop->gambar && Storage::disk('public')->exists($workshop->gambar)) {
-                Storage::disk('public')->delete($workshop->gambar);
+            if ($workshop->gambar && file_exists(public_path($workshop->gambar))) {
+                unlink(public_path($workshop->gambar));
             }
-            $data['gambar'] = $request->file('gambar')->store('workshops', 'public');
+            $file = $request->file('gambar');
+            $namaFile = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/workshops'), $namaFile);
+            $data['gambar'] = 'uploads/workshops/' . $namaFile;
         }
 
         $workshop->update($data);
@@ -121,8 +126,8 @@ class WorkshopController extends Controller
     {
         $workshop = Workshop::findOrFail($id);
 
-        if ($workshop->gambar && Storage::disk('public')->exists($workshop->gambar)) {
-            Storage::disk('public')->delete($workshop->gambar);
+        if ($workshop->gambar && file_exists(public_path($workshop->gambar))) {
+            unlink(public_path($workshop->gambar));
         }
 
         $workshop->delete();
@@ -130,12 +135,11 @@ class WorkshopController extends Controller
         return redirect()->route('admin.dashboard')->with('success', 'Data workshop berhasil dihapus!');
     }
 
-       // 8. Export Laporan PDF 
+    // 8. Export Laporan PDF
     public function exportPdf()
     {
         $workshops = Workshop::orderBy('tanggal', 'asc')->get();
         $pdf = Pdf::loadView('admin.pdf', compact('workshops'))->setPaper('a4', 'landscape');
         return $pdf->stream('laporan-data-workshop-it.pdf');
     }
-
 }

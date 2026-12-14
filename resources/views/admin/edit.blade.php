@@ -43,7 +43,7 @@
 
                     <div class="mb-3 text-center">
                         <label class="form-label fw-semibold d-block">Poster Saat Ini</label>
-                        <img src="{{ asset('storage/' . $workshop->gambar) }}" alt="Poster" class="img-thumbnail mb-2" style="max-height: 160px;">
+                        <img src="{{ asset($workshop->gambar) }}" alt="Poster" class="img-thumbnail mb-2" style="max-height: 160px;">
                         <input type="file" name="gambar" class="form-control @error('gambar') is-invalid @enderror" accept="image/*">
                         <div class="form-text text-start">Kosongkan jika tidak ingin mengganti gambar.</div>
                     </div>

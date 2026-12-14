@@ -63,7 +63,7 @@
             <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <h5 class="mb-0 fw-bold text-dark">Daftar Data Workshop IT</h5>
                 <div class="d-flex gap-2">
-                    <a href="{{ route('workshops.pdf') }}" class="btn btn-danger btn-sm">
+                    <a href="{{ route('workshops.pdf') }}" target="_blank" class="btn btn-danger btn-sm">
                         Export PDF
                     </a>
                     <a href="{{ route('workshops.create') }}" class="btn btn-success btn-sm">
@@ -91,7 +91,7 @@
                                 <tr>
                                     <td class="text-center">{{ $index + 1 }}</td>
                                     <td class="text-center">
-                                        <img src="{{ asset('storage/' . $item->gambar) }}" alt="Poster" class="img-thumbnail" style="width: 75px; height: 75px; object-fit: cover;">
+                                        <img src="{{ asset($item->gambar) }}" alt="Poster" class="img-thumbnail" style="width: 75px; height: 75px; object-fit: cover;">
                                     </td>
                                     <td class="fw-semibold">{{ $item->tema }}</td>
                                     <td>{{ $item->pembicara }}</td>

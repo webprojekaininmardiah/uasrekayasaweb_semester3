@@ -74,9 +74,8 @@
         <div class="row g-4">
             @forelse ($workshops as $item)
                 <div class="col-md-6 col-lg-4">
-                    <!-- Kartu Bisa Diklik untuk Membuka Modal Detail -->
                     <div class="card h-100 border-0 shadow-sm card-workshop" data-bs-toggle="modal" data-bs-target="#detailModal{{ $item->id_workshop }}">
-                        <img src="{{ asset('storage/' . $item->gambar) }}" class="card-img-top" alt="{{ $item->tema }}">
+                        <img src="{{ asset($item->gambar) }}" class="card-img-top" alt="{{ $item->tema }}">
                         <div class="card-body d-flex flex-column">
                             <div class="mb-2">
                                 <span class="badge badge-mint px-2 py-1">
@@ -107,7 +106,7 @@
                             <div class="modal-body p-4">
                                 <div class="row g-4 align-items-center">
                                     <div class="col-md-5 text-center">
-                                        <img src="{{ asset('storage/' . $item->gambar) }}" class="img-fluid rounded shadow-sm" alt="{{ $item->tema }}">
+                                        <img src="{{ asset($item->gambar) }}" class="img-fluid rounded shadow-sm" alt="{{ $item->tema }}">
                                     </div>
                                     <div class="col-md-7">
                                         <span class="badge badge-mint mb-2 px-3 py-2">
