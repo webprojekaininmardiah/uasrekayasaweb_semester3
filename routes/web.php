@@ -23,16 +23,5 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/workshops/export-pdf', [WorkshopController::class, 'exportPdf'])->name('workshops.pdf');
 });
 
-// Jalur sementara untuk membuat akun admin & storage link di Wasmer
-Route::get('/buat-admin', function () {
-    \App\Models\User::firstOrCreate(
-        ['username' => 'admin'],
-        [
-            'name' => 'Administrator',
-            'password' => \Illuminate\Support\Facades\Hash::make('admin123'),
-        ]
-    );
-    \Illuminate\Support\Facades\Artisan::call('storage:link');
-    return 'Akun admin (admin / admin123) berhasil dibuat! Silakan kembali ke halaman /login.';
-});
+
 
