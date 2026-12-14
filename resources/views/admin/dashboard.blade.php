@@ -91,7 +91,7 @@
                                 <tr>
                                     <td class="text-center">{{ $index + 1 }}</td>
                                     <td class="text-center">
-                                        <img src="{{ asset($item->gambar) }}" alt="Poster" class="img-thumbnail" style="width: 75px; height: 75px; object-fit: cover;">
+                                        <img src="{{ $item->gambar }}" alt="Poster" class="img-thumbnail" style="width: 75px; height: 75px; object-fit: cover;">
                                     </td>
                                     <td class="fw-semibold">{{ $item->tema }}</td>
                                     <td>{{ $item->pembicara }}</td>

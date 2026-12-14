@@ -72,7 +72,7 @@
                 <tr>
                     <td class="text-center">{{ $index + 1 }}</td>
                     <td class="text-center">
-                        <img src="{{ public_path($item->gambar) }}" alt="Poster">
+                        <img src="{{ $item->gambar }}" alt="Poster">
                     </td>
                     <td>{{ $item->tema }}</td>
                     <td>{{ $item->pembicara }}</td>
